@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão Oficina — Sistema simples para oficinas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🔧 Gestão Oficina</h1>
+    <p>Cadastro de clientes, veículos e serviços — tudo salvo no navegador.</p>
+  </header>
+
+  <main>
+    <section class="dashboard">
+      <div class="card"><span class="numero" id="total-clientes">0</span><span>Clientes</span></div>
+      <div class="card"><span class="numero" id="total-veiculos">0</span><span>Veículos</span></div>
+      <div class="card"><span class="numero" id="total-andamento">0</span><span>Em andamento</span></div>
+      <div class="card"><span class="numero" id="total-receita">R$ 0,00</span><span>Receita (concluídos)</span></div>
+    </section>
+
+    <section class="grid">
+      <div class="painel">
+        <h2>Novo cliente</h2>
+        <form id="form-cliente">
+          <input id="cliente-nome" placeholder="Nome do cliente" required>
+          <input id="cliente-telefone" placeholder="Telefone / WhatsApp" required>
+          <button type="submit">Cadastrar cliente</button>
+        </form>
+
+        <h2>Novo veículo</h2>
+        <form id="form-veiculo">
+          <select id="veiculo-cliente" required></select>
+          <input id="veiculo-modelo" placeholder="Modelo (ex: Onix 2020)" required>
+          <input id="veiculo-placa" placeholder="Placa" required>
+          <button type="submit">Cadastrar veículo</button>
+        </form>
+      </div>
+
+      <div class="painel">
+        <h2>Novo serviço</h2>
+        <form id="form-servico">
+          <select id="servico-veiculo" required></select>
+          <input id="servico-descricao" placeholder="Descrição (ex: Troca de óleo)" required>
+          <input id="servico-valor" type="number" min="0" step="0.01" placeholder="Valor (R$)" required>
+          <button type="submit">Registrar serviço</button>
+        </form>
+
+        <h2>Serviços</h2>
+        <ul id="lista-servicos" class="lista"></ul>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Clientes e veículos</h2>
+      <ul id="lista-clientes" class="lista"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto de portfólio — dados de exemplo salvos em localStorage. <button id="btn-reset" type="button">Restaurar dados de exemplo</button></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
